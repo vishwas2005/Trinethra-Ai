@@ -1,0 +1,20 @@
+{
+  "name": "trinethra-supervisor-feedback-analyzer",
+  "version": "1.0.0",
+  "description": "Local Ollama-powered supervisor transcript analyzer for Trinethra.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "trinethra",
+    "ollama",
+    "feedback-analysis"
+  ],
+  "license": "MIT"
+}
