@@ -196,6 +196,20 @@ async function analyzeTranscript(transcript) {
   return normalizeAnalysis(parsed);
 }
 
+async function getOllamaHealth() {
+  try {
+    const response = await fetch(`${OLLAMA_URL}/api/tags`, {
+      signal: AbortSignal.timeout(1500)
+    });
+    if (!response.ok) return { reachable: false, models: [] };
+    const data = await response.json();
+    const models = Array.isArray(data.models) ? data.models.map((model) => model.name) : [];
+    return { reachable: true, models };
+  } catch {
+    return { reachable: false, models: [] };
+  }
+}
+
 async function handleStatic(req, res) {
   const url = new URL(req.url, `http://${req.headers.host}`);
   const requestedPath = url.pathname === "/" ? "/index.html" : url.pathname;
@@ -220,7 +234,8 @@ const server = createServer(async (req, res) => {
     }
 
     if (req.method === "GET" && req.url === "/api/health") {
-      sendJson(res, 200, { ok: true, model: OLLAMA_MODEL, ollamaUrl: OLLAMA_URL });
+      const ollama = await getOllamaHealth();
+      sendJson(res, 200, { ok: true, model: OLLAMA_MODEL, ollamaUrl: OLLAMA_URL, ollama });
       return;
     }
 

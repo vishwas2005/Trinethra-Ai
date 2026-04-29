@@ -199,7 +199,9 @@ async function checkHealth() {
   try {
     const response = await fetch("/api/health");
     const data = await response.json();
-    modelStatus.textContent = `Model: ${data.model}`;
+    modelStatus.textContent = data.ollama?.reachable
+      ? `Ollama ready: ${data.model}`
+      : `Ollama not reachable: ${data.model}`;
   } catch {
     modelStatus.textContent = "Server unavailable";
   }
