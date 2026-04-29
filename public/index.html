@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trinethra Supervisor Feedback Analyzer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Trinethra</p>
+        <h1>Supervisor Feedback Analyzer</h1>
+      </div>
+      <div class="status-pill" id="modelStatus">Checking local model...</div>
+    </header>
+
+    <main class="workspace">
+      <section class="input-panel" aria-label="Transcript input">
+        <div class="panel-heading">
+          <div>
+            <h2>Transcript</h2>
+            <p>Paste a supervisor call transcript or load one sample.</p>
+          </div>
+          <select id="sampleSelect" aria-label="Load sample transcript">
+            <option value="">Load sample...</option>
+          </select>
+        </div>
+
+        <textarea
+          id="transcriptInput"
+          spellcheck="true"
+          placeholder="Paste the supervisor transcript here..."
+        ></textarea>
+
+        <div class="actions">
+          <button id="runButton" type="button">Run Analysis</button>
+          <button id="clearButton" type="button" class="secondary">Clear</button>
+        </div>
+
+        <div class="guardrail-box">
+          <h3>Review stance</h3>
+          <p>
+            The AI creates a draft. Interns should edit, reject, or accept each finding after checking it
+            against the transcript.
+          </p>
+        </div>
+      </section>
+
+      <section class="output-panel" aria-live="polite">
+        <div id="emptyState" class="empty-state">
+          <h2>Analysis will appear here</h2>
+          <p>
+            The output is organized around evidence, score, KPIs, gaps, follow-up questions, and bias checks.
+          </p>
+        </div>
+
+        <div id="loadingState" class="loading-state hidden">
+          <div class="spinner"></div>
+          <div>
+            <h2>Analyzing transcript...</h2>
+            <p>Ollama is checking evidence, rubric fit, KPI links, gaps, and bias risks.</p>
+          </div>
+        </div>
+
+        <div id="errorState" class="error-state hidden"></div>
+
+        <article id="analysisView" class="analysis hidden">
+          <section class="score-section">
+            <div class="score-number" id="scoreValue">-</div>
+            <div>
+              <p class="eyebrow">Suggested rubric score</p>
+              <h2 id="scoreLabel">Needs review</h2>
+              <p id="scoreBand" class="muted"></p>
+              <p id="scoreJustification"></p>
+              <p id="scoreReviewNote" class="review-note"></p>
+            </div>
+          </section>
+
+          <section>
+            <div class="section-heading">
+              <h2>Extracted Evidence</h2>
+              <span id="evidenceCount" class="count"></span>
+            </div>
+            <div id="evidenceList" class="stack"></div>
+          </section>
+
+          <section>
+            <div class="section-heading">
+              <h2>KPI Mapping</h2>
+              <span class="count">Business outcomes</span>
+            </div>
+            <div id="kpiList" class="grid-list"></div>
+          </section>
+
+          <section>
+            <div class="section-heading">
+              <h2>Gap Analysis</h2>
+              <span class="count">What the call did not cover</span>
+            </div>
+            <div id="gapList" class="stack"></div>
+          </section>
+
+          <section>
+            <div class="section-heading">
+              <h2>Suggested Follow-up Questions</h2>
+              <span class="count">For next call</span>
+            </div>
+            <div id="questionList" class="stack"></div>
+          </section>
+
+          <section>
+            <div class="section-heading">
+              <h2>Bias Checks</h2>
+              <span class="count">Hallucination and bias guardrails</span>
+            </div>
+            <div id="biasList" class="grid-list"></div>
+          </section>
+        </article>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
